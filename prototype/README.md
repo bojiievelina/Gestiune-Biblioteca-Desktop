@@ -1,6 +1,6 @@
 # Prototipul în Figma
 
-Link: https://www.figma.com/proto/DE_COMPLETAT
+Link: https://www.figma.com/design/R73fZ6pZKvy5t8NWcOYBqC/Gestionarea-unei-biblioteci?m=auto&t=5UYko4ymTu3LNnrs-1
 
 ## Pagini
 
