@@ -28,9 +28,9 @@ digraph ArhitecturaMVC {
         dao -> conexiune;
     }
 
-    mysql [label="MySQL\nbiblioteca", shape=cylinder, fillcolor="#D6BEB5"];
+    bd [label="Bază de date SQL\nbiblioteca", shape=cylinder, fillcolor="#D6BEB5"];
 
     controller -> service [label=" apelează doar servicii"];
     service -> dao [label=" prin interfețe DAO"];
-    conexiune -> mysql [label=" JDBC"];
+    conexiune -> bd [label=" JDBC (interogări SQL)"];
 }

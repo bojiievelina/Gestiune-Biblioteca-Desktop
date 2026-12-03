@@ -1,6 +1,6 @@
 # Arhitectura aplicației
 
-Aplicația este gândită ca un proiect Java cu interfața în JavaFX și datele într-o bază MySQL. Codul este împărțit după modelul MVC, cu un nivel DAO separat pentru accesul la baza de date.
+Aplicația este gândită ca un proiect Java cu interfața în JavaFX și datele într-o bază de date relațională (SQL). Codul este împărțit după modelul MVC, cu un nivel DAO separat pentru accesul la baza de date.
 
 ![Arhitectura MVC](../diagrams/arhitectura-mvc.png)
 
@@ -18,7 +18,7 @@ Aplicația este gândită ca un proiect Java cu interfața în JavaFX și datele
 
 3. Accesul la date (`dao` + `db`)
    - Pentru fiecare entitate există o interfață DAO (`CarteDAO`, `ImprumutDAO`, `CititorDAO`) și o implementare cu JDBC.
-   - `ConexiuneDB` gestionează conexiunile la MySQL.
+   - `ConexiuneDB` gestionează conexiunile la baza de date SQL.
    - Serviciile lucrează doar cu interfețele DAO. Astfel, baza de date poate fi schimbată, sau înlocuită în teste cu date fictive, fără modificări în servicii.
 
 Regula de bază: fiecare nivel vorbește doar cu nivelul de sub el (controller → service → dao → bază de date).
@@ -49,5 +49,5 @@ src/main/resources/biblioteca/view/    (fișierele .fxml și imaginile)
 ## Tehnologii
 
 - Java 21, JavaFX 21
-- MySQL 8, conector JDBC
+- bază de date relațională SQL, accesată prin JDBC
 - Maven pentru build

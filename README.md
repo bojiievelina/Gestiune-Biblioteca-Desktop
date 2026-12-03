@@ -29,7 +29,7 @@ Aplicația folosește modelul MVC, cu un nivel DAO pentru baza de date:
 
 - interfața (JavaFX: ferestre FXML + controllere) nu lucrează direct cu baza de date
 - logica (serviciile) conține regulile: validarea ISBN, verificarea exemplarelor disponibile, termenele, taxele
-- datele se citesc și se scriu prin clasele DAO, în MySQL
+- datele se citesc și se scriu prin clasele DAO, într-o bază de date SQL
 
 Detalii: [docs/arhitectura.md](docs/arhitectura.md)
 
