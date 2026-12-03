@@ -13,7 +13,7 @@ Proiect pentru disciplina PAD: o aplicație desktop pentru evidența cărților 
 
 Prototipul interfeței este făcut în Figma: **[deschide prototipul](https://www.figma.com/design/R73fZ6pZKvy5t8NWcOYBqC/Gestionarea-unei-biblioteci?m=auto&t=5UYko4ymTu3LNnrs-1)**
 
-Ecranele principale sunt catalogul cu căutare și filtre, fereastra pentru o carte nouă și fereastra pentru împrumut/retur. Lista completă a paginilor și a legăturilor dintre ele este în [prototype/README.md](prototype/README.md), iar exporturile PNG/PDF sunt tot în folderul `prototype`.
+Ecranele principale sunt catalogul cu căutare și filtre, fereastra pentru o carte nouă și fereastra pentru împrumut/retur. Lista completă a paginilor și a legăturilor dintre ele este în [prototype/README.md](prototype/README.md), iar imaginile exportate (PNG) sunt tot în folderul `prototype`.
 
 ## Diagrama cazurilor de utilizare
 

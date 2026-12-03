@@ -25,4 +25,12 @@ Fluxul pornește din Pagina principală.
 
 ## Export
 
-Imaginile PNG ale paginilor și PDF-ul cu toate paginile sunt în acest folder.
+Paginile exportate din Figma (PNG):
+
+| Fișier | Pagina |
+|---|---|
+| [Catalog.png](<Catalog.png>) | Căutare cu filtre |
+| [Carte noua.png](<Carte noua.png>) | Carte nouă |
+| [Carte noua eroare.png](<Carte noua eroare.png>) | Carte nouă - eroare |
+| [Imprumut.png](<Imprumut.png>) | Împrumut |
+| [Retur.png](<Retur.png>) | Retur |
