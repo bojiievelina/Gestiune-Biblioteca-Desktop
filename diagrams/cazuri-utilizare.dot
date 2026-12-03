@@ -1,0 +1,57 @@
+digraph CazuriUtilizare {
+    graph [rankdir=LR, fontname="Liberation Sans", nodesep=0.28, ranksep=0.75, pad=0.5,
+           label="Gestionarea unei biblioteci - diagrama cazurilor de utilizare\n\n", labelloc=t, fontsize=18, fontcolor="#3B1414"];
+    node  [fontname="Liberation Sans", fontsize=11, fontcolor="#2E2E2E"];
+    edge  [fontname="Liberation Sans", fontsize=9, arrowhead=none, color="#3B1414"];
+
+    bibliotecar [shape=none, image="figura-actor.png", imagepos=tc, labelloc=b, height=1.35, label="Bibliotecar", fontsize=13];
+    cititor     [shape=none, image="figura-actor.png", imagepos=tc, labelloc=b, height=1.35, label="Cititor", fontsize=13];
+
+    subgraph cluster_app {
+        label="Sistem: aplicația desktop"; fontsize=14; fontcolor="#3B1414";
+        style="filled"; fillcolor="#FBF6F4"; color="#C4A397"; penwidth=2; margin=16;
+        node [shape=ellipse, style=filled, fillcolor="#D6BEB5", color="#3B1414", penwidth=1.2];
+
+        subgraph cluster_catalog {
+            label="Catalog"; style="dashed"; color="#C4A397"; fontsize=12; fillcolor="#FBF6F4";
+            cauta      [label="Caută o carte"];
+            filtreaza  [label="Filtrează și sortează\nrezultatele"];
+            detalii    [label="Vede detaliile\ncărții"];
+        }
+        subgraph cluster_fond {
+            label="Fond de carte"; style="dashed"; color="#C4A397"; fontsize=12;
+            adauga     [label="Înregistrează\no carte nouă"];
+            modifica   [label="Modifică datele\nunei cărți"];
+            retrage    [label="Retrage cartea\ndin fond"];
+            valideaza  [label="Validează ISBN-ul\nși câmpurile"];
+            coperta    [label="Încarcă\ncoperta"];
+        }
+        subgraph cluster_circulatie {
+            label="Circulație"; style="dashed"; color="#C4A397"; fontsize=12;
+            cititorNou [label="Înregistrează\nun cititor"];
+            imprumuta  [label="Înregistrează\nun împrumut"];
+            returneaza [label="Înregistrează\nun retur"];
+            prelungeste [label="Prelungește\ntermenul"];
+            istoric    [label="Vede istoricul\ncititorului"];
+            permis     [label="Verifică permisul\ncititorului"];
+            exemplare  [label="Verifică exemplarele\ndisponibile"];
+            taxa       [label="Calculează taxa\nde întârziere"];
+        }
+    }
+
+    bibliotecar -> { cauta adauga modifica retrage cititorNou imprumuta returneaza prelungeste istoric };
+    { imprumuta returneaza prelungeste } -> cititor;
+    // Cititor în dreapta, după cazurile incluse
+    { permis exemplare taxa } -> cititor [style=invis];
+
+    edge [style=dashed, arrowhead=open, fontcolor="#6B3A32"];
+    adauga     -> valideaza  [label="«include»"];
+    modifica   -> valideaza  [label="«include»"];
+    imprumuta  -> permis     [label="«include»"];
+    imprumuta  -> exemplare  [label="«include»"];
+    // «extend»: săgeata pleacă de la extensie spre cazul de bază (dir=back doar pentru aranjare)
+    cauta      -> filtreaza  [label="«extend»", dir=back, arrowtail=open, arrowhead=none];
+    cauta      -> detalii    [label="«extend»", dir=back, arrowtail=open, arrowhead=none];
+    adauga     -> coperta    [label="«extend»", dir=back, arrowtail=open, arrowhead=none];
+    returneaza -> taxa       [label="«extend»\n[după termen]", dir=back, arrowtail=open, arrowhead=none];
+}
