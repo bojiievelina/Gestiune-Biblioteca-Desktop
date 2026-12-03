@@ -1,0 +1,36 @@
+digraph ArhitecturaMVC {
+    graph [rankdir=TB, fontname="Liberation Sans", nodesep=0.5, ranksep=0.7, pad=0.5, compound=true,
+           label="Arhitectura aplicației (MVC + DAO)\n\n", labelloc=t, fontsize=18, fontcolor="#3B1414"];
+    node  [fontname="Liberation Sans", fontsize=11, shape=tab, style=filled, color="#3B1414", fontcolor="#2E2E2E"];
+    edge  [fontname="Liberation Sans", fontsize=10, color="#3B1414", fontcolor="#6B3A32", arrowhead=vee];
+
+    subgraph cluster_prezentare {
+        label="Interfața grafică (JavaFX)"; fontsize=13; fontcolor="#3B1414";
+        style=filled; fillcolor="#F4E9E5"; color="#C4A397"; penwidth=2;
+        view [label="view\n─────────────\nCatalog.fxml\nCarteNoua.fxml\nImprumutRetur.fxml\nimagini/ (coperți)", fillcolor="#FFFFFF"];
+        controller [label="controller\n─────────────\nCatalogController\nCarteNouaController\nImprumutReturController", fillcolor="#FFFFFF"];
+        view -> controller [label=" evenimente\n (click, căutare)", dir=both, arrowtail=vee];
+    }
+
+    subgraph cluster_logica {
+        label="Logica aplicației"; fontsize=13; fontcolor="#3B1414";
+        style=filled; fillcolor="#EFE3DE"; color="#C4A397"; penwidth=2;
+        service [label="service\n─────────────\nCarteService\nImprumutService\nCititorService", fillcolor="#FFFFFF"];
+        model [label="model\n─────────────\nCarte · Exemplar\nCititor · Imprumut\nGen", fillcolor="#D6BEB5"];
+        service -> model [label=" folosește", style=dashed];
+    }
+
+    subgraph cluster_date {
+        label="Acces la date"; fontsize=13; fontcolor="#3B1414";
+        style=filled; fillcolor="#E8DAD4"; color="#C4A397"; penwidth=2;
+        dao [label="dao\n─────────────\nCarteDAO · ImprumutDAO\nCititorDAO (interfețe)\n+ implementări JDBC", fillcolor="#FFFFFF"];
+        conexiune [label="db\n─────────────\nConexiuneDB\n(pool de conexiuni)", fillcolor="#FFFFFF"];
+        dao -> conexiune;
+    }
+
+    mysql [label="MySQL\nbiblioteca", shape=cylinder, fillcolor="#D6BEB5"];
+
+    controller -> service [label=" apelează doar servicii"];
+    service -> dao [label=" prin interfețe DAO"];
+    conexiune -> mysql [label=" JDBC"];
+}
